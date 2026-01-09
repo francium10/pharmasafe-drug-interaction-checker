@@ -1,90 +1,107 @@
-# PharmaSafe - Drug Interaction Checker
+# 💊 PharmaSafe - Drug Interaction Checker
 
-A comprehensive, production-ready drug interaction checker built with React and Node.js/Express. **No database required** - works out of the box with built-in drug data!
+A comprehensive, production-ready drug interaction checker built with React and Node.js/Express. Check potential interactions between medications with clinically accurate data.
+
+## 🔗 Live Demo
+
+**[https://pharmasafe-drug-interaction-checker.onrender.com](https://pharmasafe-drug-interaction-checker.onrender.com)**
+
+---
 
 ## 🌟 Features
 
-- ✅ **No Database Required** - Works immediately with built-in seed data
-- ✅ **Fully Responsive Design** - Mobile, tablet, and desktop
-- ✅ **Real-time Drug Search** - Autocomplete with keyboard navigation
-- ✅ **Category Filtering** - Filter by therapeutic category
-- ✅ **Multi-drug Checking** - Check interactions between multiple medications
-- ✅ **Severity Color Coding** - Visual indicators (Severe/Moderate/Mild)
-- ✅ **Detailed Information** - Mechanism, management, references
-- ✅ **100+ Medications** - Comprehensive drug database
-- ✅ **50+ Interactions** - Clinically accurate data
+- ✅ **No Database Required** — Works immediately with built-in seed data
+- ✅ **Real-time Drug Search** — Autocomplete with keyboard navigation
+- ✅ **Category Filtering** — Filter by 16 therapeutic categories
+- ✅ **Multi-drug Checking** — Check interactions between multiple medications
+- ✅ **Severity Color Coding** — Visual indicators (Severe/Moderate/Mild)
+- ✅ **Clinical Details** — Mechanism, management, and references
+- ✅ **Responsive Design** — Mobile, tablet, and desktop
+- ✅ **100+ Medications** — Comprehensive drug database
+- ✅ **50+ Interactions** — Clinically accurate data
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|-------|------------|
+| **Frontend** | React 18, Axios, React Router, Lucide Icons |
+| **Backend** | Node.js, Express.js |
+| **Security** | Helmet, CORS, Rate Limiting |
+| **Styling** | CSS3 with CSS Variables |
+| **Deployment** | Render |
+
+---
 
 ## 🚀 Quick Start
 
 ```bash
-# 1. Install all dependencies
+# Clone the repository
+git clone https://github.com/francium10/pharmasafe-drug-interaction-checker.git
+cd pharmasafe-drug-interaction-checker
+
+# Install all dependencies
 npm run install-all
 
-# 2. Start development server (runs both backend and frontend)
+# Start development server
 npm run dev
 ```
 
-That's it! Open http://localhost:3000 in your browser.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
 
 ## 📁 Project Structure
 
 ```
-pharmasafe-drug-checker/
-├── client/                 # React frontend
+pharmasafe-drug-interaction-checker/
+├── client/                     # React frontend
 │   ├── public/
 │   └── src/
-│       ├── components/     # UI components
-│       ├── hooks/          # Custom React hooks
-│       ├── services/       # API service
+│       ├── components/         # UI components
+│       │   ├── Header/
+│       │   ├── DrugSearch/
+│       │   ├── SelectedDrugs/
+│       │   ├── InteractionResults/
+│       │   └── InfoModal/
+│       ├── hooks/              # Custom React hooks
+│       ├── services/           # API service
 │       └── App.jsx
-├── server/                 # Express backend
-│   ├── controllers/        # Route handlers
-│   ├── data/              # Drug & interaction data
-│   ├── middleware/        # Error handling
-│   ├── routes/            # API routes
+├── server/                     # Express backend
+│   ├── controllers/            # Route handlers
+│   ├── data/                   # Drug & interaction data
+│   ├── middleware/             # Error handling
+│   ├── routes/                 # API routes
 │   └── index.js
 ├── package.json
 └── README.md
 ```
 
+---
+
 ## 🔌 API Endpoints
 
 ### Drugs
-- `GET /api/v1/drugs` - Get all drugs
-- `GET /api/v1/drugs/search?q={query}` - Search drugs
-- `GET /api/v1/drugs/categories` - Get categories
-- `GET /api/v1/drugs/category/:category` - Get by category
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/v1/drugs` | Get all drugs |
+| GET | `/api/v1/drugs/search?q={query}` | Search drugs |
+| GET | `/api/v1/drugs/categories` | Get all categories |
+| GET | `/api/v1/drugs/category/:category` | Get drugs by category |
+| GET | `/api/v1/drugs/:id` | Get single drug |
 
 ### Interactions
-- `POST /api/v1/interactions/check` - Check interactions
-- `GET /api/v1/interactions/drug/:name` - Get interactions for a drug
-- `GET /api/v1/interactions/:drug1/:drug2` - Get specific interaction
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/v1/interactions/check` | Check interactions between drugs |
+| GET | `/api/v1/interactions/drug/:name` | Get interactions for a drug |
+| GET | `/api/v1/interactions/:drug1/:drug2` | Get specific interaction |
+| GET | `/api/v1/interactions/stats` | Get interaction statistics |
 
-## 🛠️ Available Scripts
+---
 
-```bash
-npm run dev          # Start both server and client
-npm run server       # Start only backend (port 5000)
-npm run client       # Start only frontend (port 3000)
-npm run build        # Build for production
-npm start            # Run production server
-```
-
-## 🚀 Deployment
-
-### Build for Production
-```bash
-npm run build
-npm start
-```
-
-### Deploy to Render/Railway
-1. Connect GitHub repository
-2. Set build command: `npm run install-all && npm run build`
-3. Set start command: `npm start`
-4. Deploy!
-
-## 💊 Drug Categories Included
+## 💊 Drug Categories
 
 - Anticoagulants (Warfarin, DOACs)
 - NSAIDs (Aspirin, Ibuprofen, Naproxen)
@@ -94,17 +111,57 @@ npm start
 - Statins (Atorvastatin, Simvastatin)
 - Antidepressants (SSRIs, SNRIs, TCAs)
 - Opioids (Tramadol, Morphine, Fentanyl)
+- Benzodiazepines (Alprazolam, Lorazepam)
 - And more...
+
+---
+
+## 🧪 Example Interactions
+
+| Drug 1 | Drug 2 | Severity |
+|--------|--------|----------|
+| Warfarin | Aspirin | 🔴 Severe |
+| Simvastatin | Clarithromycin | 🔴 Severe |
+| Lisinopril | Ibuprofen | 🟠 Moderate |
+| Metformin | Alcohol | 🟠 Moderate |
+| Omeprazole | Clopidogrel | 🟡 Mild |
+
+---
+
+## 📜 Available Scripts
+
+```bash
+npm run dev          # Start both server and client (development)
+npm run server       # Start only backend (port 5000)
+npm run client       # Start only frontend (port 3000)
+npm run build        # Build for production
+npm start            # Run production server
+npm run install-all  # Install all dependencies
+```
+
+---
 
 ## ⚠️ Disclaimer
 
-This tool is for **educational purposes only**. Always consult a healthcare professional before making medication decisions.
+This tool is for **educational and informational purposes only**. It is not intended to replace professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional before making medication decisions.
+
+---
 
 ## 👨‍💻 Author
 
 **Francium Lufwendo**
-- MS in Biotechnology Management & Entrepreneurship, Yeshiva University
-- [Portfolio](https://francislufwendo.dev)
+
+- 🎓 MS in Biotechnology Management & Entrepreneurship — Yeshiva University
+- 💊 Bachelor of Pharmacy — Marwadi University
+- 🌐 Portfolio: [francislufwendo.dev](https://francislufwendo.dev)
+- 💼 LinkedIn: [linkedin.com/in/francium-lufwendo](https://linkedin.com/in/francium-lufwendo)
+- 🐙 GitHub: [@francium10](https://github.com/francium10)
+
+---
+
+## 📄 License
+
+MIT License — feel free to use this project for learning and development.
 
 ---
 
